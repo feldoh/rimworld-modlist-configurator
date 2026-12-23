@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <OutputType>Library</OutputType>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>ModlistConfigurator</RootNamespace>
+        <AssemblyName>ModlistConfigurator</AssemblyName>
+        <OutputPath>../Assemblies/</OutputPath>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+        <RimworldPath Condition=" '$(RIMWORLD_PATH)' == '' ">../../../../</RimworldPath>
+        <RimworldPath Condition=" '$(RIMWORLD_PATH)' != '' ">$(RIMWORLD_PATH)</RimworldPath>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+        <Optimize>false</Optimize>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>portable</DebugType>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+        <DebugType>none</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+        <Optimize>true</Optimize>
+    </PropertyGroup>
+    <!-- RimWorld 1.7 ships its reference DLLs flat in the install root (no
+         RimWorldWin64_Data/Managed). Reference them relative to RimworldPath
+         when present, else fall back to Krafs. -->
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp" Condition="Exists('$(RimworldPath)/Assembly-CSharp.dll')">
+            <HintPath>$(RimworldPath)/Assembly-CSharp.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="UnityStubs" Condition="Exists('$(RimworldPath)/UnityStubs.dll')">
+            <HintPath>$(RimworldPath)/UnityStubs.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Waylith" Condition="Exists('$(RimworldPath)/Waylith.dll')">
+            <HintPath>$(RimworldPath)/Waylith.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+    <ItemGroup Condition="!Exists('$(RimworldPath)/Assembly-CSharp.dll')">
+        <PackageReference Include="Krafs.Rimworld.Ref">
+            <Version>1.7-*</Version>
+        </PackageReference>
+    </ItemGroup>
+</Project>
